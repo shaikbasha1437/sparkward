@@ -1,0 +1,33 @@
+name: PySpark code audit
+
+on:
+  pull_request:
+    paths:
+      - "jobs/**/*.py"
+      - "src/**/*.py"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  sparkward:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "sparkward @ git+https://github.com/shaikbasha1437/sparkward.git"
+      - name: Audit PySpark jobs
+        run: |
+          sparkward audit jobs/ --format markdown --fail-on none >> "$GITHUB_STEP_SUMMARY"
+          sparkward audit jobs/ --format sarif --fail-on none -o sparkward.sarif
+          sparkward audit jobs/ --fail-on error
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: sparkward.sarif
