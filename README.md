@@ -8,9 +8,16 @@ Files that do not import or reference PySpark are skipped, apart from syntax err
 
 ## Install
 
-**sparkward is not on PyPI yet.** Install it from GitHub as shown below.
-
+[![PyPI](https://img.shields.io/pypi/v/sparkward)](https://pypi.org/project/sparkward/)
 [![CI](https://github.com/shaikbasha1437/sparkward/actions/workflows/ci.yml/badge.svg)](https://github.com/shaikbasha1437/sparkward/actions/workflows/ci.yml)
+
+Install from PyPI:
+
+```bash
+pip install sparkward
+```
+
+Or install from GitHub:
 
 ```bash
 pip install "sparkward @ git+https://github.com/shaikbasha1437/sparkward.git"

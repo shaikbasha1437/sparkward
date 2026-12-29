@@ -15,7 +15,12 @@ README = (ROOT / "README.md").read_text(encoding="utf-8")
 
 def test_readme_basics():
     assert README.startswith("# sparkward")
-    assert "**sparkward is not on PyPI yet.** Install it from GitHub as shown below." in README
+    assert "not on PyPI yet" not in README
+    assert "pip install sparkward\n" in README
+    assert (
+        "[![PyPI](https://img.shields.io/pypi/v/sparkward)](https://pypi.org/project/sparkward/)"
+        in README
+    )
     assert 'pip install "sparkward @ git+https://github.com/shaikbasha1437/sparkward.git"' in README
     assert "github.io" not in README
     assert "Live demo" not in README
@@ -68,9 +73,10 @@ def test_readme_cli_examples_run():
 def test_examples_exist():
     workflow = (ROOT / "examples" / "github-actions.yml").read_text(encoding="utf-8")
     assert "sparkward audit jobs/" in workflow
-    assert "git+https://github.com/shaikbasha1437/sparkward.git" in workflow
+    assert "pip install sparkward\n" in workflow
+    assert "git+https" not in workflow
     assert (ROOT / "LICENSE").read_text().startswith("MIT License")
-    assert "0.1.0 (2026-12-28)" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    assert "0.1.0 (2026-12-29)" in (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
 def test_no_browser_demo_files():
